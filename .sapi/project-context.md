@@ -5,7 +5,7 @@
 - **Nombre Comercial:** Wiru Restaurante Parrilla (Wiru parrillas)
 - **Rubro:** Gastronomía / Restaurante de Carnes a la Leña, Parrillas y Anticuchos
 - **Ubicación Oficial Verificada:** Jr. Miguel Grau 954, Casma, Región Áncash, Perú (zona céntrica)
-- **Teléfono / WhatsApp de Contacto:** +51 927 608 687
+- **Teléfono / WhatsApp de Contacto:** +51 827 122 312
 - **Horario de Atención Verificado:** Lunes a Domingo de 6:30 PM a 11:30 PM (atención nocturna)
 - **Canales Oficiales:** 
   - Facebook: [Wiru Restaurante Parrilla (@WiruRestauranteParilla)](https://www.facebook.com/WiruRestauranteParilla)
