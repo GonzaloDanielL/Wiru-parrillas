@@ -1,0 +1,46 @@
+---
+interface Props {
+  variant?: 'primary' | 'secondary' | 'outline';
+  size?: 'sm' | 'md' | 'lg';
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  class?: string;
+  [key: string]: any;
+}
+
+const {
+  variant = 'primary',
+  size = 'md',
+  href,
+  type = 'button',
+  class: className = '',
+  ...rest
+} = Astro.props;
+
+const baseStyles = 'inline-flex items-center justify-center font-semibold uppercase tracking-normal rounded-full transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--color-bg-main)] min-h-[44px] min-w-[44px] disabled:opacity-50 disabled:pointer-events-none cursor-pointer';
+
+const variantStyles = {
+  primary: 'bg-[var(--color-accent)] text-stone-950 hover:bg-[var(--color-accent-hover)] focus-visible:ring-[var(--color-accent)] shadow-sm font-bold',
+  secondary: 'bg-[var(--color-bg-surface-elevated)] text-[var(--color-primary)] hover:bg-[var(--color-border)] focus-visible:ring-[var(--color-secondary)]',
+  outline: 'border border-[var(--color-primary)] bg-transparent text-[var(--color-primary)] hover:bg-[var(--color-primary)]/10 focus-visible:ring-[var(--color-primary)]',
+};
+
+const sizeStyles = {
+  sm: 'px-4 py-2 text-xs gap-1.5',
+  md: 'px-6 py-3 text-sm md:text-base gap-2',
+  lg: 'px-8 py-3.5 text-base md:text-lg gap-2.5',
+};
+
+const classes = `${baseStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${className}`;
+---
+{
+  href ? (
+    <a href={href} class={classes} {...rest}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class={classes} {...rest}>
+      <slot />
+    </button>
+  )
+}

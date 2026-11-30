@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import type { MenuItem } from '../../types/index.js';
+import Badge from '../ui/Badge.astro';
+
+interface Props {
+  item: MenuItem;
+  class?: string;
+}
+
+const { item, class: className = '' } = Astro.props;
+const whatsappLink = `https://wa.me/51927608687?text=${encodeURIComponent(`Hola Wiru Parrillas, deseo consultar sobre: ${item.name}`)}`;
+---
+<article class={`bg-[var(--color-bg-surface)] border border-[var(--color-border)] rounded-none p-4 md:p-6 shadow-none flex flex-col justify-between h-full transition-all duration-200 motion-safe:hover:-translate-y-1 hover:border-[var(--color-accent)]/50 ${className}`}>
+  <div>
+    <!-- Superficie cuadrada 1:1 con contenedor de imagen centrado al 75% per blueprint minimalista-landing-page-10 -->
+    <div class="aspect-square bg-stone-900/80 border border-[var(--color-border)]/50 flex items-center justify-center p-3 mb-4 overflow-hidden relative">
+      <Image
+        src={item.image}
+        alt={item.alt}
+        width={360}
+        height={360}
+        class="w-3/4 h-3/4 object-cover object-center transition-transform duration-300 hover:scale-105"
+        loading="lazy"
+      />
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <Badge text={item.category} />
+      <h3 class="text-lg md:text-xl font-bold uppercase tracking-normal text-[var(--color-primary)] font-[family-name:var(--font-heading)] leading-snug">
+        {item.name}
+      </h3>
+      <p class="text-xs md:text-sm text-[var(--color-secondary)] leading-relaxed line-clamp-2">
+        {item.description}
+      </p>
+      <span class="text-[11px] text-[var(--color-primary)]/60 font-mono mt-1">
+        {item.specs}
+      </span>
+    </div>
+  </div>
+
+  <div class="mt-5 pt-3 border-t border-[var(--color-border)] flex items-center justify-between">
+    <div class="flex flex-col">
+      <span class="text-[10px] uppercase tracking-wider text-[var(--color-secondary)]">
+        Precio
+      </span>
+      <span class="text-xs md:text-sm font-semibold text-[var(--color-primary)]">
+        {item.price}
+      </span>
+    </div>
+    <a
+      href={whatsappLink}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-xs font-semibold uppercase tracking-wider text-[var(--color-accent)] hover:text-[var(--color-accent-hover)] transition-colors inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--color-accent)] py-1.5 px-2.5 rounded-sm"
+      aria-label={`Consultar disponibilidad de ${item.name} por WhatsApp`}
+    >
+      Consultar <span aria-hidden="true">&rarr;</span>
+    </a>
+  </div>
+</article>

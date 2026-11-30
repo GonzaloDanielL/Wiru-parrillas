@@ -1,0 +1,49 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import CatalogCard from '../cards/CatalogCard.astro';
+import { catalogItems } from '../../data/catalog.js';
+
+// Seleccionar los 4 cortes principales para cumplir la grilla perfecta de 4 columnas en desktop sin columnas vacías
+const featuredCuts = catalogItems.slice(0, 3);
+---
+<section id="carta" class="py-14 md:py-20 lg:py-24 border-b border-[var(--color-border)] bg-[var(--color-bg-main)]">
+  <Container>
+    <!-- Encabezado editorial alineado a la izquierda con amplio respiro per blueprint minimalista-landing-page-10 -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 md:mb-12">
+      <SectionHeading
+        title="Nuestra Carta a la Brasa"
+        subtitle="Cortes de carne madurados, anticuchos casmeños y especialidades a fuego de leña preparadas al momento."
+        align="left"
+      />
+      <div class="hidden md:flex items-center gap-2 text-xs uppercase tracking-wider text-[var(--color-secondary)] font-mono">
+        <span>4 Cortes Destacados</span>
+      </div>
+    </div>
+
+    <!-- Carrusel horizontal continuo en móvil (< md) y grilla simétrica de 4 columnas en escritorio per blueprint -->
+    <div class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-6 md:overflow-visible">
+      {featuredCuts.map((dish) => (
+        <div class="w-[85%] sm:w-[70%] shrink-0 snap-center md:w-auto h-full">
+          <CatalogCard item={dish} />
+        </div>
+      ))}
+    </div>
+
+    <!-- Controles direccionales discretos centrados en la base inferior per blueprint minimalista-landing-page-10 -->
+    <div class="mt-8 pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--color-secondary)] border-t border-[var(--color-border)]/50">
+      <p class="text-center sm:text-left">
+        * Todos los platos incluyen guarnición de papas doradas, ensalada fresca y cremas artesanales de la casa.
+      </p>
+      <a
+        href="https://wa.me/51927608687?text=Hola%20Wiru%20Parrillas%2C%20quisiera%20consultar%20por%20la%20carta%20completa%20y%20precios"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 font-bold uppercase tracking-wider text-[var(--color-accent)] hover:text-[var(--color-accent-hover)] transition-colors"
+      >
+        <span>Consultar Carta Completa en WhatsApp</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </Container>
+</section>

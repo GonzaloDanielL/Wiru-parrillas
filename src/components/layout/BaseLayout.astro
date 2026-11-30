@@ -1,0 +1,80 @@
+---
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import { businessInfo } from '../../data/restaurant.js';
+import '../../styles/tokens.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${businessInfo.commercialName} | Parrillas y Carnes a la Leña en Casma`,
+  description = `${businessInfo.commercialName}: ${businessInfo.slogan}. Cortes de carne seleccionados, anticuchos y alitas a la brasa en Casma, Áncash.`,
+} = Astro.props;
+
+// Schema JSON-LD de restaurante local para SEO de landing
+const restaurantSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  name: businessInfo.commercialName,
+  description: businessInfo.description,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: businessInfo.address,
+    addressLocality: businessInfo.city,
+    addressRegion: businessInfo.region,
+    addressCountry: businessInfo.country,
+  },
+  telephone: businessInfo.phone,
+  servesCuisine: ['Parrilla', 'Carnes a la leña', 'Anticuchos', 'Gastronomía Peruana'],
+  priceRange: '$$',
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+      opens: '18:30',
+      closes: '23:30',
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Open Graph / Redes Sociales -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="es_PE" />
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(restaurantSchema)} />
+
+    <title>{title}</title>
+  </head>
+  <body class="bg-[var(--color-bg-main)] text-[var(--color-primary)] min-h-screen flex flex-col font-[family-name:var(--font-body)] antialiased">
+    <!-- Enlace de salto accesible para lectores de pantalla y teclado per WCAG AA -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 z-50 bg-[var(--color-accent)] text-stone-950 font-bold px-4 py-2 rounded-md shadow-md"
+    >
+      Saltar al contenido principal
+    </a>
+
+    <Header />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+  </body>
+</html>

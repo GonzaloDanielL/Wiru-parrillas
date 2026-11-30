@@ -1,0 +1,65 @@
+---
+import { Image } from 'astro:assets';
+import Container from '../ui/Container.astro';
+import aboutImg from '../../assets/images/about-grill.jpg';
+import { restaurantInfo, benefitsList } from '../../data/restaurant.js';
+---
+<section id="nosotros" class="py-14 md:py-20 lg:py-24 border-b border-[var(--color-border)] bg-stone-900/40">
+  <Container>
+    <!-- Bloque de ancho completo en dos columnas asimétricas 50% / 50% per blueprint minimalista-landing-page-11 -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+      <!-- Columna izquierda: Titular de gran formato con salto de línea jerárquico y texto continuo -->
+      <div class="flex flex-col gap-6">
+        <div>
+          <span class="text-xs uppercase tracking-widest font-semibold text-[var(--color-accent)] font-mono block mb-2">
+            Nuestra Tradición
+          </span>
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold uppercase tracking-tight leading-tight text-[var(--color-primary)] font-[family-name:var(--font-heading)]">
+            PASIÓN POR EL FUEGO <span class="block text-[var(--color-accent)]">&amp; SAZÓN CASMEÑA</span>
+          </h2>
+        </div>
+
+        <p class="text-base text-[var(--color-secondary)] leading-relaxed font-[family-name:var(--font-body)]">
+          En {restaurantInfo.name} honramos el arte culinario del fuego a la leña. En pleno centro de Casma, seleccionamos cortes de primera y los sazonamos con recetas e ingredientes representativos de nuestra tierra, logrando una textura jugosa y ese característico aroma ahumado que invita al disfrute en cada visita.
+        </p>
+
+        <!-- Bloque de propuesta de valor y ventajas -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+          {benefitsList.map((benefit) => (
+            <div class="bg-[var(--color-bg-surface)] border border-[var(--color-border)] p-4 rounded-none">
+              <span class="text-[10px] uppercase font-mono tracking-wider text-[var(--color-accent)] block mb-1">
+                Especialidad
+              </span>
+              <h3 class="text-sm font-bold uppercase text-[var(--color-primary)] font-[family-name:var(--font-heading)] mb-1">
+                {benefit.title}
+              </h3>
+              <p class="text-xs text-[var(--color-secondary)] leading-normal line-clamp-3">
+                {benefit.description}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Columna derecha: Maqueta fotográfica enmarcada per blueprint minimalista-landing-page-11 -->
+      <div class="relative">
+        <div class="bg-[var(--color-bg-surface)] border border-[var(--color-border)] p-3 md:p-4 rounded-none shadow-none">
+          <div class="aspect-4/3 overflow-hidden bg-stone-900 border border-[var(--color-border)]/60 relative">
+            <Image
+              src={aboutImg}
+              alt="Preparación artesanal de carnes a las brasas en Wiru Restaurante Parrilla"
+              width={700}
+              height={525}
+              class="w-full h-full object-cover object-center"
+              loading="lazy"
+            />
+          </div>
+          <div class="mt-3 flex items-center justify-between text-xs text-[var(--color-secondary)] font-mono">
+            <span>Fuego vivo &middot; Leña seleccionada</span>
+            <span class="text-[var(--color-accent)]">{restaurantInfo.address}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Container>
+</section>

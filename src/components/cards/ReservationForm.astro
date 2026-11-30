@@ -1,0 +1,117 @@
+---
+import Button from '../ui/Button.astro';
+---
+<div id="reservas" class="bg-[var(--color-bg-surface)] border border-[var(--color-border)] rounded-none p-6 md:p-8 shadow-none">
+  <h3 class="text-xl md:text-2xl font-bold uppercase tracking-tight text-[var(--color-primary)] font-[family-name:var(--font-heading)] mb-2">
+    Solicitud de Reserva Rápida
+  </h3>
+  <p class="text-xs text-[var(--color-secondary)] mb-6">
+    Completa tus datos y te confirmaremos tu mesa al instante vía WhatsApp.
+  </p>
+
+  <form id="reserva-form" class="space-y-4">
+    <!-- Campo Nombre -->
+    <div class="flex flex-col gap-1.5">
+      <label for="res-nombre" class="text-xs font-semibold uppercase tracking-wider text-[var(--color-primary)]">
+        Nombre Completo *
+      </label>
+      <input
+        type="text"
+        id="res-nombre"
+        name="nombre"
+        required
+        placeholder="Ej. Juan Pérez"
+        class="w-full bg-[var(--color-bg-main)] border border-[var(--color-border)] rounded-none px-3.5 py-2.5 text-sm text-[var(--color-primary)] placeholder-[var(--color-secondary)]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+      />
+    </div>
+
+    <!-- Campo Teléfono -->
+    <div class="flex flex-col gap-1.5">
+      <label for="res-telefono" class="text-xs font-semibold uppercase tracking-wider text-[var(--color-primary)]">
+        Teléfono / WhatsApp *
+      </label>
+      <input
+        type="tel"
+        id="res-telefono"
+        name="telefono"
+        required
+        placeholder="Ej. 987654321"
+        class="w-full bg-[var(--color-bg-main)] border border-[var(--color-border)] rounded-none px-3.5 py-2.5 text-sm text-[var(--color-primary)] placeholder-[var(--color-secondary)]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+      />
+    </div>
+
+    <!-- Fila Fecha y Comensales -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="flex flex-col gap-1.5">
+        <label for="res-fecha" class="text-xs font-semibold uppercase tracking-wider text-[var(--color-primary)]">
+          Fecha *
+        </label>
+        <input
+          type="date"
+          id="res-fecha"
+          name="fecha"
+          required
+          class="w-full bg-[var(--color-bg-main)] border border-[var(--color-border)] rounded-none px-3.5 py-2.5 text-sm text-[var(--color-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+        />
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label for="res-personas" class="text-xs font-semibold uppercase tracking-wider text-[var(--color-primary)]">
+          Comensales *
+        </label>
+        <select
+          id="res-personas"
+          name="personas"
+          required
+          class="w-full bg-[var(--color-bg-main)] border border-[var(--color-border)] rounded-none px-3.5 py-2.5 text-sm text-[var(--color-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)]"
+        >
+          <option value="2 personas">2 personas</option>
+          <option value="3-4 personas" selected>3 a 4 personas</option>
+          <option value="5-8 personas">5 a 8 personas</option>
+          <option value="9+ personas (Grupo)">9+ personas (Grupo familiar)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Mensaje u ocasión -->
+    <div class="flex flex-col gap-1.5">
+      <label for="res-mensaje" class="text-xs font-semibold uppercase tracking-wider text-[var(--color-primary)]">
+        Notas u Ocasión (Opcional)
+      </label>
+      <textarea
+        id="res-mensaje"
+        name="mensaje"
+        rows="2"
+        placeholder="Ej. Cumpleaños, terraza o preferencia de corte..."
+        class="w-full bg-[var(--color-bg-main)] border border-[var(--color-border)] rounded-none px-3.5 py-2 text-sm text-[var(--color-primary)] placeholder-[var(--color-secondary)]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] resize-none"
+      ></textarea>
+    </div>
+
+    <!-- Botón de acción principal de ancho completo per blueprint minimalista-landing-page-13 -->
+    <Button
+      type="submit"
+      variant="primary"
+      size="md"
+      class="rounded-none w-full justify-center mt-2"
+    >
+      Confirmar Reserva por WhatsApp &rarr;
+    </Button>
+  </form>
+
+  <script is:inline>
+    const form = document.getElementById('reserva-form');
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const nombre = document.getElementById('res-nombre').value;
+        const telefono = document.getElementById('res-telefono').value;
+        const fecha = document.getElementById('res-fecha').value;
+        const personas = document.getElementById('res-personas').value;
+        const mensaje = document.getElementById('res-mensaje').value;
+
+        const text = `Hola Wiru Parrillas, deseo solicitar una reserva:%0A- Nombre: ${encodeURIComponent(nombre)}%0A- Teléfono: ${encodeURIComponent(telefono)}%0A- Fecha: ${encodeURIComponent(fecha)}%0A- Personas: ${encodeURIComponent(personas)}${mensaje ? '%0A- Notas: ' + encodeURIComponent(mensaje) : ''}`;
+        window.open(`https://wa.me/51927608687?text=${text}`, '_blank');
+      });
+    }
+  </script>
+</div>

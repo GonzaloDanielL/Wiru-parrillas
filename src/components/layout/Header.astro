@@ -1,0 +1,97 @@
+---
+import Container from '../ui/Container.astro';
+import Button from '../ui/Button.astro';
+import { mainNavigation, headerAction } from '../../data/navigation.js';
+import { siteMetadata } from '../../data/site-config.js';
+---
+<header class="sticky top-0 z-30 w-full bg-[var(--color-bg-main)]/95 backdrop-blur-md border-b border-[var(--color-border)]">
+  <Container class="flex items-center justify-between h-18 py-3">
+    <!-- Logotipo enmarcado a la izquierda per blueprint minimalista-landing-page-13 -->
+    <a href="#inicio" class="flex flex-col group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--color-accent)]" aria-label="Ir al inicio de Wiru Restaurante Parrilla">
+      <span class="text-xl md:text-2xl font-black uppercase tracking-widest text-[var(--color-primary)] font-[family-name:var(--font-heading)] group-hover:text-[var(--color-accent)] transition-colors">
+        WIRU
+      </span>
+      <span class="text-[9px] uppercase tracking-widest font-mono text-[var(--color-secondary)] -mt-1">
+        PARRILLAS &amp; BRASAS
+      </span>
+    </a>
+
+    <!-- Menú de navegación horizontal de escritorio con enlaces directos -->
+    <nav class="hidden md:flex items-center gap-7" aria-label="Navegación principal">
+      {mainNavigation.map((item) => (
+        <a
+          href={item.href}
+          class="text-xs lg:text-sm font-semibold uppercase tracking-wider text-[var(--color-primary)] hover:text-[var(--color-accent)] transition-colors py-1.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--color-accent)]"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Rematado en el extremo derecho por un botón de acción principal de esquinas rectas per blueprint -->
+    <div class="hidden md:flex items-center gap-3">
+      <Button variant="primary" size="sm" href={headerAction.href} class="rounded-none">
+        {headerAction.label}
+      </Button>
+    </div>
+
+    <!-- Botón de menú móvil accesible para dispositivos móviles -->
+    <div class="flex items-center gap-2 md:hidden">
+      <Button variant="primary" size="sm" href="#contacto" class="rounded-none text-xs px-3 py-1.5">
+        Reservar
+      </Button>
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        aria-label="Abrir menú de navegación"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        class="p-2 text-[var(--color-primary)] hover:text-[var(--color-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-accent)] border border-[var(--color-border)] rounded-none"
+      >
+        <svg aria-hidden="true" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </Container>
+
+  <!-- Desplegable móvil accesible -->
+  <div
+    id="mobile-menu"
+    class="hidden md:hidden border-b border-[var(--color-border)] bg-[var(--color-bg-surface)] px-4 py-4 space-y-3"
+  >
+    <nav class="flex flex-col gap-2" aria-label="Navegación móvil">
+      {mainNavigation.map((item) => (
+        <a
+          href={item.href}
+          class="text-sm font-semibold uppercase tracking-wider text-[var(--color-primary)] hover:text-[var(--color-accent)] py-2 border-b border-[var(--color-border)]/40"
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+    <div class="pt-2">
+      <Button variant="primary" size="md" href="#contacto" class="rounded-none w-full justify-center">
+        Reservar Mesa por WhatsApp
+      </Button>
+    </div>
+  </div>
+
+  <script is:inline>
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    if (btn && menu) {
+      btn.addEventListener('click', () => {
+        const isOpen = menu.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', String(!isOpen));
+      });
+      // Cerrar al pulsar un enlace
+      menu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          menu.classList.add('hidden');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+  </script>
+</header>

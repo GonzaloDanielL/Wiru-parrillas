@@ -1,0 +1,26 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import TestimonialCard from '../cards/TestimonialCard.astro';
+import { testimonialsList } from '../../data/testimonials.js';
+---
+<section id="opiniones" class="py-14 md:py-20 lg:py-24 border-b border-[var(--color-border)] bg-[var(--color-bg-main)]">
+  <Container>
+    <!-- Encabezado centrado con titular de sección en mayúsculas espaciadas per blueprint minimalista-landing-page-13 -->
+    <SectionHeading
+      title="Experiencias de Nuestros Comensales"
+      subtitle="La satisfacción de nuestros clientes al disfrutar del auténtico sabor a la leña en Casma."
+      align="center"
+      class="mb-10 md:mb-14"
+    />
+
+    <!-- Retícula de 3 columnas en escritorio y carrusel deslizable con scroll-snap en móvil per blueprint y regla UI-1.5 -->
+    <div class="flex overflow-x-auto snap-x snap-mandatory gap-4 pb-4 -mx-4 px-4 md:mx-0 md:px-0 md:pb-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible">
+      {testimonialsList.map((testimonial) => (
+        <div class="w-[85%] sm:w-[70%] shrink-0 snap-center md:w-auto h-full">
+          <TestimonialCard testimonial={testimonial} />
+        </div>
+      ))}
+    </div>
+  </Container>
+</section>

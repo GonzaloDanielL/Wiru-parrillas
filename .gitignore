@@ -1,0 +1,36 @@
+# Dependencias
+node_modules/
+.pnpm-store/
+
+# Salidas de compilación y caché de frameworks
+dist/
+build/
+out/
+.astro/
+.next/
+.svelte-kit/
+.nuxt/
+.output/
+
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Logs y diagnósticos
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+
+# Sistema operativo e IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# sapi (archivos temporales de inicialización y reportes locales)
+.sapi/project-information.md
+.sapi/design-blueprint.md
+.sapi/audit-report.md

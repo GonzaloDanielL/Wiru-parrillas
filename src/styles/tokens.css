@@ -1,0 +1,40 @@
+/* Tokens de diseño deterministas para Wiru Restaurante Parrilla */
+/* Regla cromática 60-30-10 y Tailwind CSS v4 (100% CSS) */
+
+@import "tailwindcss";
+@import "@fontsource/merriweather/400.css";
+@import "@fontsource/merriweather/700.css";
+@import "@fontsource/roboto/400.css";
+@import "@fontsource/roboto/500.css";
+@import "@fontsource/roboto/700.css";
+
+@theme {
+  --color-bg-main: #262626;
+  --color-primary: #E2E8CE;
+  --color-accent: #FF7F11;
+
+  /* Tokens derivados en estricta armonía con la temperatura neutra/cálida del carbón #262626 */
+  --color-bg-surface: #2E2E2E;
+  --color-bg-surface-elevated: #383838;
+  --color-secondary: #C8CEB6;
+  --color-border: #3F3F3F;
+  --color-accent-hover: #E66E0A;
+  --color-accent-subtle: rgba(255, 127, 17, 0.15);
+
+  --font-heading: 'Merriweather', serif;
+  --font-body: 'Roboto', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg-main);
+  color: var(--color-primary);
+  font-family: var(--font-body);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Wiru-Web",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "astro": "^5.0.0",
+    "sharp": "^0.33.5",
+    "tailwindcss": "^4.0.0",
+    "@fontsource/merriweather": "^5.0.0",
+    "@fontsource/roboto": "^5.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0"
+  }
+}

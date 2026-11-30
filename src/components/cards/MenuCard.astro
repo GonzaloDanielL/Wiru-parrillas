@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import type { MenuItem } from '../../types/index.js';
+import Badge from '../ui/Badge.astro';
+
+interface Props {
+  item: MenuItem;
+  class?: string;
+}
+
+const { item, class: className = '' } = Astro.props;
+---
+<article
+  class={`w-[85%] sm:w-[70%] shrink-0 snap-center md:w-auto bg-[var(--color-bg-surface)] border border-[var(--color-border)] rounded-none p-4 md:p-6 shadow-none flex flex-col justify-between h-full transition-transform duration-200 hover:-translate-y-1 ${className}`}
+>
+  <div>
+    <!-- Superficie superior cuadrada (1:1) con contenedor de imagen centrado al 75% -->
+    <div class="relative aspect-square w-full bg-[var(--color-bg-main)] border border-[var(--color-border)]/60 flex items-center justify-center overflow-hidden mb-4 p-2">
+      <div class="absolute top-2 left-2 z-10">
+        <Badge text={item.category} />
+      </div>
+      <div class="w-3/4 h-3/4 relative overflow-hidden">
+        <Image
+          src={item.image}
+          alt={item.alt}
+          width={400}
+          height={400}
+          class="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+          loading="lazy"
+        />
+      </div>
+    </div>
+
+    <!-- Bloque de información apilado -->
+    <div class="flex flex-col gap-1.5">
+      <h3 class="text-base md:text-lg font-bold uppercase tracking-normal text-[var(--color-primary)] font-[family-name:var(--font-heading)]">
+        {item.name}
+      </h3>
+      {item.specs && (
+        <p class="text-xs text-[var(--color-accent)] font-medium font-[family-name:var(--font-body)]">
+          {item.specs}
+        </p>
+      )}
+      <p class="text-xs md:text-sm text-[var(--color-secondary)] line-clamp-3 leading-relaxed mt-1 font-[family-name:var(--font-body)]">
+        {item.description}
+      </p>
+    </div>
+  </div>
+
+  <!-- Línea base con prefijo y valor comercial -->
+  <div class="mt-4 pt-3 border-t border-[var(--color-border)] flex items-baseline justify-between">
+    <span class="text-xs uppercase text-[var(--color-secondary)]/80 font-medium">
+      Precio estimado
+    </span>
+    <span class="text-sm md:text-base font-bold text-[var(--color-accent)] font-[family-name:var(--font-body)]">
+      {item.price}
+    </span>
+  </div>
+</article>

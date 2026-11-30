@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import Container from '../ui/Container.astro';
+import Button from '../ui/Button.astro';
+import heroBg from '../../assets/images/hero-grill.jpg';
+import herovideo from '../../assets/video/video-hero.mp4';
+import { restaurantInfo } from '../../data/restaurant.js';
+---
+<section id="inicio" class="relative min-h-[calc(100svh-4.5rem)] md:h-[calc(100vh-4.5rem)] flex items-center justify-center overflow-hidden border-b border-[var(--color-border)]">
+  <!-- Fondo fotográfico ambiental a sangrado total con optimizador nativo Astro -->
+  <div class="absolute inset-0 z-0">
+    <video src={herovideo} autoplay loop muted class="w-full h-full object-cover object-center"></video>
+<!--     <Image
+      src={heroBg}
+      alt="Carne jugosa y cortes a las brasas ardientes en Wiru Restaurante Parrilla"
+      class="w-full h-full object-cover object-center"
+      loading="eager"
+      fetchpriority="high"
+    /> -->
+    <!-- Capa ambiental carbón y degradado neutro para contraste WCAG AA -->
+    <div class="absolute inset-0 bg-gradient-to-t from-[var(--color-bg-main)] via-[var(--color-bg-main)]/40 to-[var(--color-bg-main)]/50"></div>
+  </div>
+
+  <Container class="relative z-10 py-16 md:py-20 flex flex-col items-center text-center">
+    <!-- Prescindiendo de antetítulo superior según blueprint minimalista-landing-page-13 y regla UI-3.2 -->
+    <!-- Titular principal de gran escala limitado a 2 líneas en escritorio -->
+    <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold uppercase tracking-tight leading-none text-[var(--color-primary)] font-[family-name:var(--font-heading)] max-w-4xl">
+      EL AUTÉNTICO FUEGO <span class="text-[var(--color-accent)]">&amp; SABOR</span> DE CASMA
+    </h1>
+
+    <!-- Párrafo breve de acompañamiento de dos líneas -->
+    <p class="mt-4 md:mt-6 max-w-2xl text-base md:text-lg text-[var(--color-secondary)] leading-relaxed font-[family-name:var(--font-body)]">
+      Cortes seleccionados a la leña, anticuchos tradicionales y cocción paciente al fuego vivo en pleno centro de Casma.
+    </p>
+
+    <!-- Botón de acción principal de esquinas rectas centrado per blueprint -->
+    <div class="mt-8 flex flex-col sm:flex-row items-center gap-4">
+      <Button variant="primary" size="lg" href="#contacto" class="rounded-none w-full sm:w-auto">
+        Reservar Mesa
+      </Button>
+      <Button variant="outline" size="lg" href="#carta" class="rounded-none w-full sm:w-auto">
+        Ver Carta
+      </Button>
+    </div>
+
+    <!-- Control ambiental multimedia per blueprint minimalista-landing-page-13 -->
+    <div class="mt-12 md:mt-16 inline-flex items-center gap-3 px-4 py-2 bg-stone-900/80 border border-[var(--color-border)] rounded-none text-xs text-[var(--color-secondary)]">
+      <span class="font-medium tracking-wide uppercase">Brasas encendidas · {restaurantInfo.schedule.days}: {restaurantInfo.schedule.hours}</span>
+    </div>
+  </Container>
+</section>

@@ -1,0 +1,72 @@
+---
+import Container from '../ui/Container.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ReservationForm from '../cards/ReservationForm.astro';
+import { restaurantInfo } from '../../data/restaurant.js';
+---
+<section id="contacto" class="py-14 md:py-20 lg:py-24 border-b border-[var(--color-border)] bg-stone-900/30">
+  <Container>
+    <!-- Bloque simétrico en 2 columnas de igual ancho per blueprint minimalista-landing-page-13 -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-start">
+      <!-- Columna izquierda: Titular de invitación, disponibilidad y lista vertical de canales de contacto -->
+      <div class="flex flex-col gap-6">
+        <SectionHeading
+          title="Reserva tu Mesa en Wiru"
+          subtitle="Asegura tu lugar para disfrutar de una noche inolvidable de carnes a la leña y anticuchos en Casma."
+          align="left"
+        />
+
+        <div class="space-y-4 text-sm text-[var(--color-secondary)]">
+          <div class="flex items-start gap-3">
+            <span class="text-[var(--color-accent)] font-bold text-base select-none" aria-hidden="true">📍</span>
+            <div>
+              <strong class="text-[var(--color-primary)] block font-semibold">Dirección Oficial:</strong>
+              <span>{restaurantInfo.address}, {restaurantInfo.city}, {restaurantInfo.region}</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <span class="text-[var(--color-accent)] font-bold text-base select-none" aria-hidden="true">📞</span>
+            <div>
+              <strong class="text-[var(--color-primary)] block font-semibold">Teléfono &amp; WhatsApp:</strong>
+              <a href={`tel:${restaurantInfo.phone.replace(/[^0-9+]/g, '')}`} class="hover:text-[var(--color-accent)] transition-colors">
+                {restaurantInfo.phone}
+              </a>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <span class="text-[var(--color-accent)] font-bold text-base select-none" aria-hidden="true">🕒</span>
+            <div>
+              <strong class="text-[var(--color-primary)] block font-semibold">Horario de Atención:</strong>
+              <span>{restaurantInfo.schedule.days}: {restaurantInfo.schedule.hours}</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <span class="text-[var(--color-accent)] font-bold text-base select-none" aria-hidden="true">✉️</span>
+            <div>
+              <strong class="text-[var(--color-primary)] block font-semibold">Correo Electrónico:</strong>
+              <span class="font-mono text-xs text-[var(--color-secondary)]">{restaurantInfo.email}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mapa interactivo de Google Maps embebido según regla 66 (w-full max-w-full h-72 md:h-80 block border-0 en overflow-hidden) -->
+        <div class="overflow-hidden border border-[var(--color-border)] rounded-none mt-2">
+          <iframe
+            src={restaurantInfo.googleMapsEmbedUrl}
+            loading="lazy"
+            title="Mapa de ubicación oficial de Wiru Restaurante Parrilla en Casma"
+            class="w-full max-w-full h-72 md:h-80 block border-0"
+          ></iframe>
+        </div>
+      </div>
+
+      <!-- Columna derecha: Módulo contenedor rectangular de esquinas rectas con formulario accesible per blueprint -->
+      <div>
+        <ReservationForm />
+      </div>
+    </div>
+  </Container>
+</section>
